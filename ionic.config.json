@@ -1,0 +1,7 @@
+{
+  "name": "app_karaoke_v1.0.1",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
