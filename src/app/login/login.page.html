@@ -1,0 +1,54 @@
+<ion-content class="login-content">
+
+  <div class="login-container">
+
+    <div class="logo-container">
+
+      <div class="logo">
+        🎤
+      </div>
+
+      <h1>Karaoke Mundiamarillas</h1>
+
+      <p>
+        Inicia sesión para continuar
+      </p>
+
+    </div>
+
+    <ion-item>
+      <ion-input
+        label="Usuario o correo"
+        labelPlacement="floating"
+        [(ngModel)]="usuario">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="password"
+        label="Contraseña"
+        labelPlacement="floating"
+        [(ngModel)]="password">
+      </ion-input>
+    </ion-item>
+
+    <ion-button
+      expand="block"
+      (click)="login()">
+
+      Ingresar
+
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      fill="outline">
+
+      Continuar con Google
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

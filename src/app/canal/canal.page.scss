@@ -1,0 +1,188 @@
+// Fondo general
+ion-content {
+  --background: #0f0f0f;
+}
+
+// Toolbar personalizado
+ion-toolbar {
+  --background: linear-gradient(90deg, #3b0022, #1a0010);
+  --color: white;
+  --border-color: #f46c1b;
+  --border-width: 0 0 2px 0;
+  --border-style: solid;
+}
+
+// Título del toolbar
+ion-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+// Botón de atrás
+ion-back-button {
+  --color: #f46c1b;
+  --color-hover: #f3ad10;
+}
+
+// Contenedor de error
+.error-container {
+  margin: 20px;
+  padding: 20px;
+  background: rgba(244, 108, 27, 0.1);
+  border-radius: 12px;
+  border-left: 4px solid #f46c1b;
+}
+
+// Contenedor de carga
+.loading-container {
+  margin: 20px;
+  padding: 20px;
+  text-align: center;
+  color: #f46c1b;
+}
+
+// Estilos para los items del formulario
+ion-item {
+  --background: #1a1a1a;
+  --border-color: #333;
+  --color: white;
+  --border-radius: 8px;
+  margin: 10px 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+// Input personalizado dentro del item
+ion-input {
+  --color: white;
+  --placeholder-color: #888;
+}
+
+// Lista de canciones
+ion-list {
+  background: transparent;
+  margin: 10px 0;
+}
+
+ion-list-header {
+  --color: white;
+  --background: transparent;
+  font-weight: bold;
+}
+
+// Items de la lista de canciones
+ion-item {
+  --background: #1a1a1a;
+  --border-color: #2a2a2a;
+  margin: 6px 12px;
+  border-radius: 10px;
+  
+  &:hover {
+    --background: #252525;
+  }
+}
+
+ion-label {
+  h2 {
+    color: #f46c1b;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  
+  p {
+    color: #aaa;
+    font-size: 0.8rem;
+  }
+}
+
+// Mensaje de "sin canciones"
+.ion-text-center {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+}
+
+// Botón de agregar canción
+ion-button[color="primary"] {
+  --background: #f46c1b;
+  --background-hover: #e05f12;
+  --border-radius: 10px;
+  margin: 12px;
+  --box-shadow: 0 2px 8px rgba(244, 108, 27, 0.3);
+}
+
+// Botón de siguiente canción
+ion-button[color="secondary"] {
+  --background: #313030;
+  --background-hover: #4a4747;
+  --border-radius: 10px;
+  margin: 12px;
+}
+
+// Botón de volver al inicio (dentro del error container)
+.error-container ion-button {
+  margin: 10px 0;
+  --border-radius: 10px;
+}
+
+// Efecto hover en los botones
+ion-button {
+  transition: transform 0.2s ease;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// Scroll personalizado
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f46c1b;
+  border-radius: 4px;
+}
+
+// Animación de carga sutil
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.loading-container ion-item {
+  animation: pulse 1.5s ease-in-out infinite;
+  background: #252525;
+}
+
+// Estilos para cuando el canal no existe
+.error-container ion-item {
+  --background: #2a1a10;
+  --border-color: #f46c1b;
+}
+
+.error-container ion-label {
+  color: #f46c1b;
+  font-size: 1rem;
+}
+
+// Responsive para móviles pequeños
+@media (max-width: 480px) {
+  ion-title {
+    font-size: 0.9rem;
+  }
+  
+  ion-item {
+    margin: 6px 8px;
+  }
+  
+  .error-container {
+    margin: 15px;
+    padding: 15px;
+  }
+}

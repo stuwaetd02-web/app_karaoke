@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Canal: {{ canalId }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- ✅ Pull-to-refresh: desliza hacia abajo para recargar -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingText="Desliza para recargar"
+      refreshingText="Cargando canciones...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMessage" class="error-container">
+    <ion-item>
+      <ion-label color="danger" class="ion-text-center">
+        {{ errorMessage }}
+      </ion-label>
+    </ion-item>
+    <ion-button expand="block" color="medium" (click)="goBack()">
+      Volver al inicio
+    </ion-button>
+  </div>
+
+  <!-- Contenido principal -->
+  <div *ngIf="canalExiste && !errorMessage">
+    <!-- Formulario para agregar canción -->
+    <ion-item>
+      <ion-input
+        [(ngModel)]="urlYoutube"
+        placeholder="URL de YouTube"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input
+        [(ngModel)]="titulo"
+        placeholder="Título (opcional)"
+      ></ion-input>
+    </ion-item>
+    <ion-button (click)="agregarCancion()" expand="block" color="primary">
+      Agregar Canción
+    </ion-button>
+
+    <!-- ✅ Indicador de carga SOLO cuando se está agregando/recargando -->
+    <div *ngIf="isLoading" class="loading-container">
+      <ion-item>
+        <ion-label class="ion-text-center">Cargando canciones...</ion-label>
+      </ion-item>
+    </div>
+
+    <!-- Lista de canciones -->
+    <ion-list *ngIf="!isLoading">
+      <ng-container *ngIf="canciones && canciones.length > 0; else sinCanciones">
+        <ion-item *ngFor="let cancion of canciones; let i = index">
+          <ion-label>
+            <h2>{{ cancion.titulo || 'Sin título' }}</h2>
+            <p>{{ cancion.youtube_id || cancion.url }}</p>
+          </ion-label>
+        </ion-item>
+      </ng-container>
+      
+      <ng-template #sinCanciones>
+        <ion-item>
+          <ion-label class="ion-text-center">
+            No hay canciones en este canal
+          </ion-label>
+        </ion-item>
+      </ng-template>
+    </ion-list>
+
+    <ion-button (click)="siguiente()" expand="block" color="secondary">
+      Siguiente Canción
+    </ion-button>
+  </div>
+</ion-content>
